@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuedu.yyzx.mapper.NurserecordMapper">
+
+    <resultMap id="nurseRecordVoResultMap" type="com.neuedu.yyzx.vo.NurseRecordVo">
+        <id     column="id"                 property="id"/>
+        <result column="create_time"        property="createTime"/>
+        <result column="create_by"          property="createBy"/>
+        <result column="update_time"        property="updateTime"/>
+        <result column="update_by"          property="updateBy"/>
+        <result column="is_deleted"         property="isDeleted"/>
+        <result column="customer_id"        property="customerId"/>
+        <result column="nurse_content_id"   property="nurseContentId"/>
+        <result column="user_id"            property="userId"/>
+        <result column="nurse_time"         property="nurseTime"/>
+        <result column="nurse_remark"       property="nurseRemark"/>
+        <!-- JOIN 出来的显示字段，显式映射更稳 -->
+        <result column="customer_name"      property="customerName"/>
+        <result column="nurse_content_name" property="nurseContentName"/>
+        <result column="staff_name"         property="staffName"/>
+    </resultMap>
+
+    <select id="selectNurseRecordVoPage" resultMap="nurseRecordVoResultMap">
+        SELECT nr.id, nr.customer_id, nr.nurse_content_id, nr.user_id, nr.nurse_time, nr.nurse_remark, nr.create_time,
+               c.customer_name  AS customer_name,
+               nc.nurse_content AS nurse_content_name,
+               u.nickname       AS staff_name
+        FROM nurserecord nr
+        LEFT JOIN customer c      ON nr.customer_id      = c.id
+        LEFT JOIN nursecontent nc ON nr.nurse_content_id = nc.id
+        LEFT JOIN user u          ON nr.user_id          = u.id
+        WHERE nr.is_deleted = 0
+        <if test="customerId != null">
+            AND nr.customer_id = #{customerId}
+        </if>
+        ORDER BY nr.nurse_time DESC, nr.id DESC
+    </select>
+
+</mapper>

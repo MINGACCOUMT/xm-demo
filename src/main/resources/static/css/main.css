@@ -1,0 +1,16 @@
+.layui-logo {
+    color: #fff;
+    font-size: 18px;
+    line-height: 60px;
+    padding: 0 25px;
+    letter-spacing: 2px;
+}
+
+.layui-side-scroll {
+    width: 200px;
+}
+
+/* 菜单图标基础样式（兼容 Font Awesome class 直接传入） */
+.layui-nav-tree .layui-nav-item a i {
+    margin-right: 6px;
+}

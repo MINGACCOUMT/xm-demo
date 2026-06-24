@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuedu.yyzx.mapper.BackdownMapper">
+
+    <resultMap id="backdownVoResultMap" type="com.neuedu.yyzx.vo.BackdownVo">
+        <id     column="id"            property="id"/>
+        <result column="create_time"   property="createTime"/>
+        <result column="create_by"     property="createBy"/>
+        <result column="update_time"   property="updateTime"/>
+        <result column="update_by"     property="updateBy"/>
+        <result column="is_deleted"    property="isDeleted"/>
+        <result column="customer_id"   property="customerId"/>
+        <result column="backdown_time" property="backdownTime"/>
+        <result column="reason"        property="reason"/>
+        <result column="audit_status"  property="auditStatus"/>
+        <result column="audit_remark"  property="auditRemark"/>
+        <!-- JOIN 出来的显示字段，显式映射更稳 -->
+        <result column="customer_name" property="customerName"/>
+    </resultMap>
+
+    <select id="selectBackdownVoPage" resultMap="backdownVoResultMap">
+        SELECT bd.*,
+               c.customer_name AS customer_name
+        FROM backdown bd
+        LEFT JOIN customer c ON bd.customer_id = c.id
+        WHERE bd.is_deleted = 0
+        <if test="customerId != null">
+            AND bd.customer_id = #{customerId}
+        </if>
+        <if test="auditStatus != null">
+            AND bd.audit_status = #{auditStatus}
+        </if>
+        ORDER BY bd.id DESC
+    </select>
+
+</mapper>

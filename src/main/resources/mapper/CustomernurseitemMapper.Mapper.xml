@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neuedu.yyzx.mapper.CustomernurseitemMapper">
+
+    <resultMap id="custNurseItemVoResultMap" type="com.neuedu.yyzx.vo.CustNurseItemVo">
+        <id     column="id"                 property="id"/>
+        <result column="create_time"        property="createTime"/>
+        <result column="create_by"          property="createBy"/>
+        <result column="update_time"        property="updateTime"/>
+        <result column="update_by"          property="updateBy"/>
+        <result column="is_deleted"         property="isDeleted"/>
+        <result column="customer_id"        property="customerId"/>
+        <result column="nurse_content_id"   property="nurseContentId"/>
+        <result column="level_id"           property="levelId"/>
+        <result column="buy_time"           property="buyTime"/>
+        <result column="expire_time"        property="expireTime"/>
+        <result column="price"              property="price"/>
+        <!-- JOIN 出来的显示字段，显式映射更稳 -->
+        <result column="customer_name"      property="customerName"/>
+        <result column="nurse_content_name" property="nurseContentName"/>
+    </resultMap>
+
+    <select id="selectCustNurseItemVoPage" resultMap="custNurseItemVoResultMap">
+        SELECT cni.id, cni.customer_id, cni.nurse_content_id, cni.level_id, cni.buy_time, cni.expire_time, cni.price, cni.create_time,
+               c.customer_name  AS customer_name,
+               nc.nurse_content AS nurse_content_name
+        FROM customernurseitem cni
+        LEFT JOIN customer c      ON cni.customer_id      = c.id
+        LEFT JOIN nursecontent nc ON cni.nurse_content_id = nc.id
+        WHERE cni.is_deleted = 0
+        <if test="customerId != null">
+            AND cni.customer_id = #{customerId}
+        </if>
+        ORDER BY cni.id DESC
+    </select>
+
+</mapper>

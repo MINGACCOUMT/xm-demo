@@ -1,0 +1,13 @@
+target/
+.git/
+.gitignore
+.claude/
+design-system/
+*.pdf
+full_text.txt
+东软颐养中心-设计文档.md
+.idea/
+*.iml
+Dockerfile
+docker-compose.yml
+README.md

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>首页 · 仪表盘</title>
+    <link rel="stylesheet" th:href="@{/layui/css/layui.css}"/>
+    <link rel="stylesheet" th:href="@{/font-awesome/css/font-awesome.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/theme.css}"/>
+    <style>
+        .page-title { font-size: 20px; font-weight: 600; color: var(--c-primary-darker); margin: 4px 0 18px; }
+        .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+        .stat-card { position: relative; padding: 20px; border-radius: var(--radius); color: #fff; box-shadow: var(--shadow-md); overflow: hidden; }
+        .stat-card .stat-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 46px; opacity: .35; }
+        .stat-card .stat-label { font-size: 13px; opacity: .92; }
+        .stat-card .stat-num { font-size: 30px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+        .stat-card .stat-sub { font-size: 12px; opacity: .85; margin-top: 4px; }
+        .sc-blue { background: linear-gradient(135deg, #0369A1, #0C4A6E); }
+        .sc-green { background: linear-gradient(135deg, #16A34A, #15803D); }
+        .sc-amber { background: linear-gradient(135deg, #D97706, #B45309); }
+        .sc-cyan { background: linear-gradient(135deg, #0EA5E9, #0369A1); }
+        .quick-card .layui-card-header { font-weight: 600; }
+        .quick-link { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm); color: var(--c-text); transition: background var(--transition); }
+        .quick-link:hover { background: var(--c-background); color: var(--c-primary); }
+        .quick-link i { width: 20px; text-align: center; color: var(--c-primary); }
+        @media (max-width: 1024px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div style="padding:20px;">
+    <h2 class="page-title">欢迎使用东软颐养中心管理系统</h2>
+
+    <!-- 关键指标 -->
+    <div class="stat-grid">
+        <div class="stat-card sc-blue">
+            <div class="stat-icon"><i class="fa fa-users"></i></div>
+            <div class="stat-label">在住客户</div>
+            <div class="stat-num" th:text="${customerCount}">0</div>
+            <div class="stat-sub">人</div>
+        </div>
+        <div class="stat-card sc-green">
+            <div class="stat-icon"><i class="fa fa-bed"></i></div>
+            <div class="stat-label">床位空闲</div>
+            <div class="stat-num" th:text="${bedFree}">0</div>
+            <div class="stat-sub">空闲 / 共 <span th:text="${bedTotal}">0</span> 张（占用 <span th:text="${bedUsed}">0</span>）</div>
+        </div>
+        <div class="stat-card sc-amber">
+            <div class="stat-icon"><i class="fa fa-exclamation-circle"></i></div>
+            <div class="stat-label">待审申请</div>
+            <div class="stat-num" th:text="${auditPending}">0</div>
+            <div class="stat-sub">外出 / 退住 待处理</div>
+        </div>
+        <div class="stat-card sc-cyan">
+            <div class="stat-icon"><i class="fa fa-heart"></i></div>
+            <div class="stat-label">护理记录</div>
+            <div class="stat-num" th:text="${recordCount}">0</div>
+            <div class="stat-sub">累计护理次数</div>
+        </div>
+    </div>
+
+    <!-- 快捷入口 -->
+    <div class="layui-row layui-col-space16">
+        <div class="layui-col-md8">
+            <div class="layui-card quick-card">
+                <div class="layui-card-header">快捷操作</div>
+                <div class="layui-card-body">
+                    <div class="layui-row layui-col-space12">
+                        <div class="layui-col-md4"><a class="quick-link" th:href="@{/customer/checkin}" target="contentFrame"><i class="fa fa-sign-in"></i> 客户入住登记</a></div>
+                        <div class="layui-col-md4"><a class="quick-link" th:href="@{/bed/bedMap}" target="contentFrame"><i class="fa fa-th-large"></i> 床位示意图</a></div>
+                        <div class="layui-col-md4"><a class="quick-link" th:href="@{/nurse/nurseRecord}" target="contentFrame"><i class="fa fa-book"></i> 护理记录</a></div>
+                        <div class="layui-col-md4"><a class="quick-link" th:href="@{/health/dailyNurse}" target="contentFrame"><i class="fa fa-pencil"></i> 日常护理录入</a></div>
+                        <div class="layui-col-md4"><a class="quick-link" th:href="@{/customer/outRecords}" target="contentFrame"><i class="fa fa-car"></i> 外出登记</a></div>
+                        <div class="layui-col-md4"><a class="quick-link" th:href="@{/user/list}" target="contentFrame"><i class="fa fa-cog"></i> 用户管理</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md4">
+            <div class="layui-card">
+                <div class="layui-card-header">系统简介</div>
+                <div class="layui-card-body" style="line-height:1.9;color:var(--c-text-soft);">
+                    本系统为老年人颐养中心管理平台，提供入住管理、床位管理、护理管理、健康管家、客户管理与用户管理等功能。
+                    请点击左侧菜单或上方快捷入口开始操作。
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

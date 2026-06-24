@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>床位示意图</title>
+    <link rel="stylesheet" th:href="@{/layui/css/layui.css}"/>
+    <link rel="stylesheet" th:href="@{/css/theme.css}"/>
+    <style>
+        .room-card { margin-bottom: 16px; padding: 12px 14px; border: 1px solid var(--c-border); border-radius: var(--radius); background: #fff; }
+        .room-head { font-weight: 600; font-size: 15px; color: var(--c-primary-darker); padding-bottom: 8px; border-bottom: 1px dashed var(--c-border); }
+        .room-meta { font-size: 12px; color: var(--c-text-soft); margin-left: 8px; font-weight: normal; }
+        .bed-block { display: inline-flex; align-items: center; justify-content: center; width: 84px; height: 56px; text-align: center; margin: 8px 8px 0 0; border-radius: var(--radius-sm); color: #fff; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-sm); transition: transform var(--transition); }
+        .bed-block:hover { transform: translateY(-2px); }
+        .bed-free { background: var(--c-accent); }
+        .bed-used { background: var(--c-destructive); }
+        .page-title { font-size: 18px; font-weight: 600; color: var(--c-primary-darker); margin: 0 0 12px; }
+        .legend { margin: 0 0 14px; color: var(--c-text-soft); font-size: 13px; }
+        .legend span { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; margin: 0 4px 0 12px; }
+        .legend span:first-child { margin-left: 0; }
+    </style>
+</head>
+<body>
+<div class="layui-card">
+    <div class="layui-card-body" style="padding:18px;">
+        <h2 class="page-title">床位示意图</h2>
+        <div class="legend">
+            <span class="bed-free"></span> 空闲
+            <span class="bed-used"></span> 占用
+        </div>
+
+        <!-- 遍历房间 -->
+        <div th:each="room : ${rooms}" class="room-card">
+            <div class="room-head">
+                房间：<span th:text="${room.roomNo}"></span>
+                <span class="room-meta">
+                    <span th:text="${room.buildingNo != null ? room.buildingNo : ''}"></span>
+                    <span th:text="${room.floorNo != null ? room.floorNo + '层' : ''}"></span>
+                    <span th:text="${room.roomType != null ? room.roomType : ''}"></span>
+                </span>
+            </div>
+            <div>
+                <!-- 该房间下的床位：按 roomId 过滤 -->
+                <span th:each="bed : ${beds}"
+                      th:if="${bed.roomId != null and bed.roomId == room.id}"
+                      th:classappend="${bed.bedStatus != null and bed.bedStatus == 1} ? 'bed-used' : 'bed-free'"
+                      class="bed-block"
+                      th:text="${bed.bedNo}"></span>
+            </div>
+        </div>
+
+        <div th:if="${rooms == null or rooms.isEmpty()}" class="empty-state">暂无房间数据</div>
+    </div>
+</div>
+
+<script th:src="@{/layui/layui.js}"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+/* =====================================================================
+   颐养中心后台 - 全局主题 (Accessible & Ethical / Healthcare)
+   依据 ui-ux-pro-max 设计系统：沉静蓝 + 安心绿，高对比、清晰焦点态
+   加载顺序：layui.css → theme.css → 页面级 css
+   ===================================================================== */
+
+:root {
+    /* 主色板（医疗/养老：沉静蓝 + 安心绿） */
+    --c-primary: #0369A1;
+    --c-primary-dark: #075985;
+    --c-primary-darker: #0C4A6E;
+    --c-on-primary: #FFFFFF;
+    --c-secondary: #38BDF8;
+    --c-accent: #16A34A;        /* 安心绿，用于成功/通过/正向 CTA */
+    --c-accent-dark: #15803D;
+    --c-background: #F0F9FF;
+    --c-foreground: #0C4A6E;
+    --c-muted: #E7EFF5;
+    --c-border: #E0F2FE;
+    --c-destructive: #DC2626;
+    --c-warning: #D97706;
+    --c-ring: #0369A1;
+
+    /* 语义色 */
+    --c-text: #0C4A6E;
+    --c-text-soft: #475569;
+    --c-surface: #FFFFFF;
+
+    /* 尺寸 */
+    --radius: 8px;
+    --radius-sm: 6px;
+    --shadow-sm: 0 1px 3px rgba(12, 74, 110, 0.08);
+    --shadow-md: 0 4px 16px rgba(12, 74, 110, 0.10);
+    --transition: 200ms ease;
+}
+
+/* 字体：Fira Sans + 中文系统字体兜底；基准 16px，行高 1.6 */
+body {
+    font-family: "Fira Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans SC",
+                 "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--c-background);
+    color: var(--c-text);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 { color: var(--c-primary-darker); }
+
+/* 数字/价格/时间用等宽，避免跳动 */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------------------------- 全局焦点态（键盘可达） ---------------------------- */
+a:focus-visible,
+button:focus-visible,
+.layui-btn:focus-visible,
+.layui-input:focus-visible,
+.layui-select:focus-visible,
+.layui-nav-child a:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid rgba(56, 189, 248, 0.55);
+    outline-offset: 1px;
+    border-radius: var(--radius-sm);
+    transition: outline-offset 0s;
+}
+
+/* 交互元素统一过渡 + pointer */
+.layui-btn, .layui-nav a, .layui-table tbody tr, a {
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition),
+                border-color var(--transition), box-shadow var(--transition);
+}
+
+/* ---------------------------- 页面标题栏（统一导航定位） ---------------------------- */
+.page-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--c-primary-darker);
+    margin: 2px 0 14px;
+    padding-left: 10px;
+    border-left: 4px solid var(--c-accent);
+    line-height: 1.2;
+}
+
+/* ---------------------------- 顶部 Header ---------------------------- */
+.layui-header {
+    background: linear-gradient(90deg, var(--c-primary-darker) 0%, var(--c-primary) 100%);
+    border-bottom: 3px solid var(--c-accent);
+    box-shadow: var(--shadow-sm);
+}
+.layui-logo {
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+}
+.layui-logo::before {
+    content: "♥";
+    color: var(--c-accent);
+    margin-right: 8px;
+    font-size: 16px;
+}
+.layui-layout-right .layui-nav-bar,
+.layui-nav .layui-this::after { background-color: var(--c-accent) !important; }
+.layui-header .layui-nav .layui-nav-item a { color: #e0f2fe; }
+.layui-header .layui-nav .layui-nav-item a:hover { color: #fff; }
+
+/* ---------------------------- 侧边导航 ---------------------------- */
+.layui-side, .layui-bg-black { background-color: var(--c-primary-darker) !important; }
+.layui-nav-tree .layui-nav-item a {
+    color: #cbd5e1;
+    padding-left: 26px;
+}
+.layui-nav-tree .layui-nav-item a:hover { background-color: rgba(56, 189, 248, 0.12); color: #fff; }
+.layui-nav-tree .layui-nav-itemed > a,
+.layui-nav-tree .layui-nav-child {
+    background-color: rgba(0, 0, 0, 0.18) !important;
+}
+.layui-nav-tree .layui-this > a,
+.layui-nav-tree .layui-nav-child .layui-this > a {
+    background-color: var(--c-primary) !important;
+    color: #fff !important;
+}
+.layui-nav-tree .layui-nav-bar { background-color: var(--c-accent); }
+
+/* ---------------------------- 卡片 ---------------------------- */
+.layui-card {
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+}
+.layui-card-header {
+    background: var(--c-background);
+    border-bottom: 1px solid var(--c-border);
+    color: var(--c-primary-darker);
+    font-weight: 600;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+.layui-card-body { color: var(--c-text-soft); }
+
+/* ---------------------------- 按钮（重塑主色 + 增加安心绿 CTA） ---------------------------- */
+.layui-btn { border-radius: var(--radius-sm); }
+.layui-btn-normal,
+.layui-btn-primary {
+    background-color: var(--c-primary);
+    border-color: var(--c-primary);
+}
+.layui-btn-normal:hover { background-color: var(--c-primary-dark); border-color: var(--c-primary-dark); }
+/* 新增：安心绿正向 CTA */
+.layui-btn-accent { background-color: var(--c-accent); border-color: var(--c-accent); color: #fff; }
+.layui-btn-accent:hover { background-color: var(--c-accent-dark); }
+.layui-btn-danger { background-color: var(--c-destructive); border-color: var(--c-destructive); }
+
+/* ---------------------------- 表单 ---------------------------- */
+.layui-input, .layui-select, .layui-textarea {
+    border-color: var(--c-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+.layui-input:focus, .layui-select:focus, .layui-textarea:focus {
+    border-color: var(--c-secondary);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+.layui-form-label { color: var(--c-text); font-weight: 500; }
+
+/* ---------------------------- 表格 ---------------------------- */
+.layui-table {
+    border-color: var(--c-border);
+    border-radius: var(--radius-sm);
+}
+.layui-table thead tr,
+.layui-table-header {
+    background-color: var(--c-background);
+    color: var(--c-primary-darker);
+}
+.layui-table thead th { font-weight: 600; }
+.layui-table[lay-even] tbody tr:nth-child(even),
+.layui-table tbody tr:hover { background-color: var(--c-background); }
+.layui-table-border-bottom th, .layui-table-border-bottom td { border-color: var(--c-border); }
+.layui-table-cell { height: 40px; line-height: 40px; } /* 增高行高，更易点击 */
+
+/* 分页激活态 */
+.layui-laypage .layui-laypage-curr .layui-laypage-em { background-color: var(--c-primary); }
+
+/* ---------------------------- 状态标签（颜色 + 文字，非仅颜色） ---------------------------- */
+.tag {
+    display: inline-block;
+    padding: 1px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 22px;
+    white-space: nowrap;
+}
+.tag-pending { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; } /* 待审 琥珀 */
+.tag-pass    { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; } /* 通过 绿 */
+.tag-reject  { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; } /* 驳回 红 */
+.tag-back    { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; } /* 撤回 灰 */
+.tag-info    { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+
+/* 床位状态色块 */
+.bed-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--radius-sm);
+    color: #fff; font-size: 12px; font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition);
+}
+.bed-box:hover { transform: translateY(-1px); }
+.bed-free { background: var(--c-accent); }
+.bed-used { background: var(--c-destructive); }
+
+/* ---------------------------- 空状态 ---------------------------- */
+.empty-state {
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--c-text-soft);
+}
+
+/* ---------------------------- 可访问性：减弱动效 ---------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}

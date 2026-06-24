@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>床位管理</title>
+    <link rel="stylesheet" th:href="@{/layui/css/layui.css}"/>
+    <link rel="stylesheet" th:href="@{/css/theme.css}"/>
+</head>
+<body>
+<!-- 房间管理区 -->
+<div class="layui-card">
+    <div class="layui-card-header">房间管理</div>
+    <div class="layui-card-body" style="padding:15px;">
+        <h2 class="page-title">床位管理</h2>
+        <form class="layui-form" action="javascript:void(0);" style="margin-bottom:10px;">
+            <div class="layui-inline">
+                <input type="text" id="s_roomNo" placeholder="房间号" class="layui-input" style="width:140px;"/>
+            </div>
+            <div class="layui-inline">
+                <button type="button" class="layui-btn" id="btnSearchRoom"><i class="layui-icon">&#xe615;</i>查询</button>
+                <button type="button" class="layui-btn layui-btn-normal" id="btnAddRoom"><i class="layui-icon">&#xe654;</i>新增房间</button>
+            </div>
+        </form>
+
+        <table id="roomTable" lay-filter="roomTable"></table>
+    </div>
+</div>
+
+<!-- 床位使用详情区 -->
+<div class="layui-card" style="margin-top:15px;">
+    <div class="layui-card-header">床位使用详情</div>
+    <div class="layui-card-body" style="padding:15px;">
+        <h2 class="page-title">床位管理</h2>
+        <table id="beddetailsTable" lay-filter="beddetailsTable"></table>
+    </div>
+</div>
+
+<!-- 房间行操作模板 -->
+<script type="text/html" id="roomBar">
+    <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+    <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+
+<script th:inline="javascript">
+    var ctx = [[@{/}]];
+    /*<![CDATA[*/
+    /*]]>*/
+</script>
+<script th:src="@{/layui/layui.js}"></script>
+<script th:src="@{/js/bed.js}"></script>
+</body>
+</html>
