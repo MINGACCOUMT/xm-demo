@@ -105,6 +105,34 @@ java -jar target/yyzx-0.0.1-SNAPSHOT.jar
 
 启动后访问：**http://localhost:9999/yyzx/doc.html**
 
+### 7. Docker 部署（推荐：一键起 MySQL + 应用）
+
+已发布镜像到阿里云容器镜像服务，可直接拉取运行：
+
+```bash
+# 方式一：docker compose 一键启动整套（MySQL 8 自动建库 + 初始化种子数据 + 应用）
+docker compose up -d
+# 访问 http://localhost:9999/yyzx/login （admin/admin）
+
+# 停止并清理
+docker compose down            # 保留数据卷
+docker compose down -v         # 连同数据卷一并删除
+```
+
+```bash
+# 方式二：单独拉取应用镜像（需自行提供 MySQL，并设环境变量）
+docker pull registry.cn-hangzhou.aliyuncs.com/koramkoin/xm-demo:1.0.0
+docker run -d -p 9999:9999 \
+  -e SPRING_DATASOURCE_URL='jdbc:mysql://<你的MySQL地址>:3306/yyzx?useSSL=false&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true' \
+  -e SPRING_DATASOURCE_USERNAME=root \
+  -e SPRING_DATASOURCE_PASSWORD=123456 \
+  --name yyzx-app \
+  registry.cn-hangzhou.aliyuncs.com/koramkoin/xm-demo:1.0.0
+```
+
+> 镜像地址：`registry.cn-hangzhou.aliyuncs.com/koramkoin/xm-demo`（标签 `1.0.0` / `latest`）
+> `docker-compose.yml` 已将 `sql/yyzx.sql` 挂载到 MySQL 的 `docker-entrypoint-initdb.d/`，首启自动建库建表 + 写入演示账号与示例数据。
+
 ---
 
 ## 五、功能模块
